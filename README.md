@@ -1,6 +1,6 @@
 # Nix Flake 开发环境模板
 
-本仓库提供三个可通过 `nix flake init` 创建的项目模板。每个模板独立锁定 Nixpkgs 版本，并提供可由 `nix develop` 或 direnv 加载的开发环境。
+本仓库提供三个可通过 `nix flake init` 创建的项目模板，以及可由 `nix develop` 或 direnv 加载的开发环境。
 
 ## 模板一览
 
@@ -36,7 +36,9 @@ nix flake init -t dev#cpp
 
 项目可直接运行 `nix develop`。如果使用 direnv，在项目目录首次运行 `direnv allow`，之后进入目录时会自动加载环境。
 
-Git 版本管理是可选的。如果在生成项目后运行 `git init`，请在首次加载开发环境前用 `git add .` 暂存模板文件，以便 Nix 读取 Flake。
+模板不包含 `flake.lock`。首次加载开发环境时，Nix 会解析 `flake.nix` 中声明的输入并生成新项目自己的 `flake.lock`。
+
+Git 版本管理是可选的。如果在首次加载开发环境前运行了 `git init`，请先暂存 `flake.nix`，以便 Nix 读取它。建议将生成后的 `flake.lock` 提交到项目仓库，让协作者使用相同版本的输入。
 
 ## C++ 项目
 
